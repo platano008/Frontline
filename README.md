@@ -7,7 +7,7 @@ Zum Spielen `index.html` im Browser öffnen. Das Spiel besteht aus einer einzige
 ## Spielprinzip
 
 - Alle 60 Sekunden gibt es Geld, für jedes besetzte Haus etwas mehr.
-- Truppen kaufst du oben links. Soldaten kommen im LKW und müssen ausgeladen werden.
+- Truppen kaufst du oben links. Soldaten kommen im LKW und müssen ausgeladen werden. Ziel doppelt antippen: Das Fahrzeug fährt hin und die Truppe steigt dort aus.
 - Häuser und Schützengräben schützen. Über der feindlichen Hälfte liegen Wolken, die erst verschwinden, wenn deine Truppen dorthin sehen.
 - Häuser und Wald versperren die Sicht. Geschossen wird nur auf Gegner, die man sieht.
 - Munition ist begrenzt. Nachgeladen wird am Hauptquartier oder beim Versorgungs-LKW.
