@@ -7,7 +7,7 @@ Zum Spielen `index.html` im Browser öffnen. Im Menü stellst du unter „Deck b
 ## Spielprinzip
 
 - Alle 60 Sekunden gibt es Geld, für jedes besetzte Haus etwas mehr.
-- Truppen kaufst du oben links. Soldaten kommen im LKW und müssen ausgeladen werden. Ziel doppelt antippen: Das Fahrzeug fährt hin und die Truppe steigt dort aus.
+- Truppen kaufst du oben links über die Knöpfe der Kategorien. Nach dem Kauf tippst du auf die Karte, dorthin fährt die Einheit nach dem Erscheinen (doppelt tippen: dort aussteigen). Soldaten kommen im LKW und müssen ausgeladen werden. Ziel doppelt antippen: Das Fahrzeug fährt hin und die Truppe steigt dort aus.
 - Häuser und Schützengräben schützen. Über der feindlichen Hälfte liegen Wolken, die erst verschwinden, wenn deine Truppen dorthin sehen.
 - Häuser und Wald versperren die Sicht. Geschossen wird nur auf Gegner, die man sieht.
 - Munition ist begrenzt. Nachgeladen wird am Hauptquartier oder beim Versorgungs-LKW.
@@ -25,9 +25,9 @@ Schützentrupp, Schützen mit Panzerfaust, ATGM-Trupp, Fliegerabwehr, Aufklärer
 | U | Aussteigen |
 | I | Am Ziel aussteigen |
 | F | Artillerie fahren statt feuern |
-| A | Alle Trupps wählen |
+| Q | Alle Trupps wählen |
 | Esc | Abwählen |
 | B | Shop |
 | M | Übersicht |
 | 1 bis 8 | Einheit aus dem Deck kaufen |
-| Pfeiltasten | Kamera bewegen |
+| W A S D, Pfeiltasten | Kamera bewegen |
