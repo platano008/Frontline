@@ -6,7 +6,7 @@ Zum Spielen `index.html` im Browser öffnen. Im Menü stellst du unter „Deck b
 
 ## Spielprinzip
 
-- Alle 60 Sekunden gibt es Geld, für jedes besetzte Haus etwas mehr.
+- Alle 30 Sekunden gibt es Geld, für jedes besetzte Haus etwas mehr.
 - Truppen kaufst du oben links über die Knöpfe der Kategorien. Nach dem Kauf tippst du auf die Karte, dorthin fährt die Einheit nach dem Erscheinen (doppelt tippen: dort aussteigen). Soldaten kommen im LKW und müssen ausgeladen werden. Ziel doppelt antippen: Das Fahrzeug fährt hin und die Truppe steigt dort aus.
 - Häuser und Schützengräben schützen. Über der feindlichen Hälfte liegen Wolken, die erst verschwinden, wenn deine Truppen dorthin sehen.
 - Häuser und Wald versperren die Sicht. Geschossen wird nur auf Gegner, die man sieht.
