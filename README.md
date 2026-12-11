@@ -2,7 +2,7 @@
 
 Das Spiel heißt im Spiel selbst „Frontlinie“. Strategiespiel im Browser im Stil einer gezeichneten Landkarte. Hochkant-Karte: Der Gegner ist oben, du bist unten. Dazwischen liegen ein Fluss mit drei Brücken, Dörfer, Höfe und Wälder.
 
-Zum Spielen `index.html` im Browser öffnen. Das Spiel besteht aus einer einzigen Datei und funktioniert auf Handy, iPad und PC.
+Zum Spielen `index.html` im Browser öffnen. Im Menü stellst du unter „Deck bauen“ bis zu 8 Einheiten zusammen und startest mit „Spielen“. Das Spiel besteht aus einer einzigen Datei und funktioniert auf Handy, iPad und PC.
 
 ## Spielprinzip
 
@@ -15,7 +15,7 @@ Zum Spielen `index.html` im Browser öffnen. Das Spiel besteht aus einer einzige
 
 ## Einheiten
 
-Schützentrupp, Panzerabwehrtrupp, Fliegerabwehr, Aufklärer (Scharfschützen), Versorgungs-LKW, Schützenpanzer, Panzer, Kampfhubschrauber, Kampfjet, Artillerie.
+Schützentrupp, Schützen mit Panzerfaust, ATGM-Trupp, Fliegerabwehr, Aufklärer (Scharfschützen), Versorgungs-LKW, Schützenpanzer, Panzer, Kampfhubschrauber, Kampfjet, Artillerie.
 
 ## Tasten (iPad mit Tastatur, PC)
 
@@ -29,5 +29,5 @@ Schützentrupp, Panzerabwehrtrupp, Fliegerabwehr, Aufklärer (Scharfschützen), 
 | Esc | Abwählen |
 | B | Shop |
 | M | Übersicht |
-| 1 bis 0 | Direkt kaufen |
+| 1 bis 8 | Einheit aus dem Deck kaufen |
 | Pfeiltasten | Kamera bewegen |
