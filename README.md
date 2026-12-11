@@ -8,9 +8,10 @@ Zum Spielen `index.html` im Browser öffnen. Im Menü stellst du oben links unte
 
 - Auf der Karte liegen drei Punkte: A (nah bei dir), B (Mitte) und C (nah beim Gegner).
 - Truppen im Kreis nehmen einen Punkt ein. Jeder gehaltene Punkt bringt jede Sekunde Punkte. Wessen Balken zuerst voll ist, gewinnt. Wer das feindliche Hauptquartier zerstört, gewinnt sofort.
+- Zu Beginn hast du 30 Sekunden Aufstellung: Gekaufte Truppen setzt du direkt in deine Hälfte und gibst schon Befehle. Mit „Los“ geht es sofort los.
 - Du startest mit 1000 Geld, alle 30 Sekunden kommt mehr dazu.
 - Truppen kaufst du oben links über die Kategorien. Nach dem Kauf tippst du auf die Karte, dorthin fährt die Einheit (doppelt tippen: dort aussteigen).
-- Häuser und Schützengräben schützen. Häuser und Wald versperren die Sicht. Munition ist begrenzt.
+- Häuser und Schützengräben schützen. Tipp ein Haus an, dann gehen die Truppen hinein, auch aus einem Fahrzeug heraus. Truppen, die neben einem freien Haus stehen bleiben, gehen von selbst hinein. Häuser und Wald versperren die Sicht. Munition ist begrenzt.
 - Für Siege gibt es Erfahrung und Level.
 
 ## Online spielen
