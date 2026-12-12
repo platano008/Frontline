@@ -36,3 +36,7 @@ Schützentrupp, Schützen mit Panzerfaust, ATGM-Trupp, Fliegerabwehr, Aufklärer
 | M | Übersicht |
 | 1 bis 8 | Einheit aus dem Deck kaufen |
 | W A S D, Pfeiltasten | Kamera bewegen |
+
+## Frontlinie 3D
+
+Im Ordner `3d` liegt dieselbe Schlacht in 3D: bunte Low-Poly-Modelle, Kamera schräg von oben. Ein Finger verschiebt die Karte, zwei Finger zoomen und drehen. Am PC: Mausrad zoomt, Umschalt + Mausrad sowie E und R drehen, T stellt die Kamera gerade.
