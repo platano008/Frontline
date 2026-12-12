@@ -39,4 +39,4 @@ Schützentrupp, Schützen mit Panzerfaust, ATGM-Trupp, Fliegerabwehr, Aufklärer
 
 ## Frontlinie 3D
 
-Im Ordner `3d` liegt dieselbe Schlacht in 3D: bunte Low-Poly-Modelle, Kamera schräg von oben. Ein Finger verschiebt die Karte, zwei Finger zoomen und drehen. Am PC: linke Maustaste wählt aus, mit gedrückter linker Taste ziehst du einen Rahmen um mehrere Trupps. Rechte Taste gedrückt halten verschiebt die Karte, mittlere Taste (Mausrad) gedrückt halten dreht und kippt die Kamera. Mausrad zoomt, E und R drehen, T stellt die Kamera gerade.
+Im Ordner `3d` liegt dieselbe Schlacht in 3D: bunte Low-Poly-Modelle, Kamera schräg von oben. Ein Finger verschiebt die Karte, zwei Finger zoomen und drehen. Am PC: linke Maustaste wählt aus, mit gedrückter linker Taste ziehst du einen Rahmen um mehrere Trupps. Mittlere Taste (Mausrad) gedrückt halten verschiebt die Karte, rechte Taste gedrückt halten dreht und kippt die Kamera. Mausrad zoomt, E und R drehen, T stellt die Kamera gerade.
