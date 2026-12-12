@@ -1159,7 +1159,7 @@ function frontlinie(){const E=[];for(const u of units){if(u.fz||u.dead)continue;
  const L=[];let prev=MID;for(let i=0;i<FGX;i++){let best=null,bd=1e9;for(let j=0;j<FGY-1;j++){const a=FINF[j*FGX+i],b=FINF[(j+1)*FGX+i];if(a<0&&b>=0||a>=0&&b<0){const t=a/(a-b),y=(j+.5+t)*H/FGY;if(Math.abs(y-prev)<bd){bd=Math.abs(y-prev);best=y}}}if(best==null)best=prev;L.push(best);prev=best}
  return L.map((y,i)=>[(i+.5)*W/FGX,(y+(L[i-1]??y)+(L[i+1]??y))/3])}
 let FRONT=null;
-function minikarte(){mkGroesse();if(!MKB)mkBoden();const w=MK.width,h=MK.height,sx=w/W,sy=h/H,c=mkc;c.setTransform(1,0,0,1,0,0);c.drawImage(MKB,0,0);
+function minikarte(){if(!EIN.karte)return;mkGroesse();if(!MK.width||!MK.height)return;if(!MKB)mkBoden();const w=MK.width,h=MK.height,sx=w/W,sy=h/H,c=mkc;c.setTransform(1,0,0,1,0,0);c.drawImage(MKB,0,0);
  c.globalAlpha=.85;c.drawImage(fc,0,0,fc.width,fc.height,0,0,w,FYN*FS*sy);c.globalAlpha=1;
  if(!FRONT||performance.now()-mkT>400){FRONT=frontlinie();mkT=performance.now()}
  const s=w/132;c.lineJoin='round';c.lineCap='round';for(const[off,col,lw]of[[-2.6,'#d9483b',2],[2.6,'#4f9ad6',2],[0,'#ffffff',1.6]]){c.strokeStyle=col;c.lineWidth=lw*s;c.beginPath();FRONT.forEach(([x,y],i)=>{const X=x*sx,Y=y*sy+off*s;i?c.lineTo(X,Y):c.moveTo(-2,Y)});c.lineTo(w+2,FRONT[FRONT.length-1][1]*sy+off*s);c.stroke()}
