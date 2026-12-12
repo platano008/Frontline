@@ -146,6 +146,30 @@ body.foto .hud,body.foto #unten,body.foto #aufst,body.foto #vig{display:none!imp
 .fvb{display:flex;gap:8px;flex-wrap:wrap}.fvb .mkn{height:48px;padding:0 18px}.fsave{display:grid;place-items:center;height:48px!important;font-size:20px!important;padding:0 26px;text-decoration:none;letter-spacing:.15em!important}
 #fgal{display:flex;gap:6px;overflow-x:auto}#fgal img{height:58px;border:2px solid transparent;cursor:pointer}#fgal img.an{border-color:#f0b43c}.fhint{color:var(--dim);font-size:13px;margin:0}
 @media (max-width:760px){#fhilfe{display:none}.fkarte b{min-width:80px;font-size:13px}.ftop{flex-wrap:wrap}.fleft,.fright{top:auto;bottom:calc(112px + env(safe-area-inset-bottom));left:10px;right:10px;width:auto;max-height:48%}.fbottom{left:10px;right:110px;transform:none;width:auto;max-height:52%}#fknips{width:70px;height:70px}#fknips span{width:52px;height:52px}}
+
+/* Handy: alles sichtbar, Karte ausgeblendet */
+.kn .ik{width:18px;height:18px;display:none;vertical-align:middle}
+@media (max-width:950px) and (pointer:coarse),(max-height:520px) and (pointer:coarse){
+ #mk{display:none!important}.kn .ik{display:inline-block}.kn .lang,.kn .tk{display:none}.knr .kn{width:44px;height:44px;padding:0!important;display:grid;place-items:center}
+ #aufst{top:auto!important;bottom:calc(64px + env(safe-area-inset-bottom))!important;font-size:14px}
+ .mkarte canvas{display:none}.mkarte{padding:6px!important}.mkarte b{font-size:16px}
+ .mknr{flex-wrap:wrap;gap:6px}.mknr .mkn{height:38px;padding:0 10px;font-size:13px}
+ .re{font-size:12px}
+}
+@media (max-width:600px) and (pointer:coarse){
+ .mtop{gap:12px}.mknr{margin-left:0;width:100%;display:grid;grid-template-columns:repeat(3,1fr)}.mknr .mkn{padding:0 4px;font-size:12px;letter-spacing:.03em}
+ .mlogo b{font-size:30px}.mrang{padding:6px 10px}
+}
+@media (max-height:520px) and (pointer:coarse){
+ .mtop{top:calc(8px + env(safe-area-inset-top));left:14px;right:14px;gap:10px;flex-wrap:nowrap;align-items:center}.mlogo b{font-size:26px}.mlogo span{font-size:10px}
+ .mrang{min-width:150px;padding:4px 10px}.mrang b{font-size:15px}#lvt{display:none}.mknr{margin-left:auto;flex-wrap:nowrap}.mknr .mkn{height:34px;padding:0 8px;font-size:12px}
+ .mnat{top:auto!important;bottom:calc(12px + env(safe-area-inset-bottom))!important;left:14px!important;right:auto!important;transform:none!important;flex-direction:column!important}.mnat .mtit{display:none}.natb{width:172px!important;height:42px!important;font-size:14px!important;flex:none!important;padding:0 10px!important;gap:8px!important}.natb canvas{width:36px!important;height:22px!important}
+ .mdk{display:none}.mrechts{right:14px!important;left:auto!important;width:260px!important;bottom:calc(10px + env(safe-area-inset-bottom))!important;gap:6px}.mrechts>.mtit{display:none}
+ .mplay{height:50px!important;font-size:26px!important}#onl{height:34px}
+ .mmod{top:auto!important;bottom:calc(14px + env(safe-area-inset-bottom))!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important}.mmod span{display:none}.mmod b{font-size:16px}
+ .panel{max-height:calc(100vh - 120px)!important;overflow:auto}
+ #aufst{left:auto!important;right:14px!important;transform:none!important;bottom:calc(14px + env(safe-area-inset-bottom))!important}
+}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
 </head>
@@ -170,7 +194,7 @@ body.foto .hud,body.foto #unten,body.foto #aufst,body.foto #vig{display:none!imp
   <div class="geld" aria-label="Geld"><span class="muenze" aria-hidden="true">$</span><b id="gd">400</b><span class="uhr" title="Nächstes Geld"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="14" stroke="#3b4a47"/><circle id="uhrk" cx="18" cy="18" r="14" stroke="#e2b84a" stroke-dasharray="88" stroke-dashoffset="0"/></svg><span id="sek">30</span></span></div>
   <div id="kat" role="group" aria-label="Truppen kaufen"></div><button id="kauf" hidden aria-expanded="false" aria-controls="shop"><span class="tk tkl">B</span>Truppen<span class="t2">&nbsp;kaufen</span><span class="n" id="qn"></span></button>
  </div>
- <div class="rs"><div class="re" aria-label="Punktestand, wer zuerst voll ist, gewinnt"><span id="pk" class="pk"></span><span>Feind</span><i><u id="hq1"></u></i><span>Du</span><i><u id="hq0"></u></i></div><button class="kn" id="ueb" aria-pressed="false" hidden>Übersicht<span class="tk">M</span></button><div class="knr"><button class="kn" id="einb">Einstellungen</button><button class="kn" id="pauseb" aria-pressed="false">Pause<span class="tk">P</span></button></div><canvas id="mk" aria-label="Karte mit Frontverlauf. Antippen springt dorthin."></canvas></div>
+ <div class="rs"><div class="re" aria-label="Punktestand, wer zuerst voll ist, gewinnt"><span id="pk" class="pk"></span><span>Feind</span><i><u id="hq1"></u></i><span>Du</span><i><u id="hq0"></u></i></div><button class="kn" id="ueb" aria-pressed="false" hidden>Übersicht<span class="tk">M</span></button><div class="knr"><button class="kn" id="einb" aria-label="Einstellungen"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3h-4l-.4 2.9a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1c.5.4 1.1.7 1.7 1L11 21h4l.4-2.9c.6-.3 1.2-.6 1.7-1l2.5 1 2-3.5zM13 15.5A3.5 3.5 0 1 1 13 8.5a3.5 3.5 0 0 1 0 7z"/></svg><span class="lang">Einstellungen</span></button><button class="kn" id="pauseb" aria-pressed="false" aria-label="Pause"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" fill="currentColor"/><rect x="14" y="5" width="4" height="14" fill="currentColor"/></svg><span class="lang">Pause</span><span class="tk">P</span></button></div><canvas id="mk" aria-label="Karte mit Frontverlauf. Antippen springt dorthin."></canvas></div>
 <div id="einbox" hidden><div><b>Einstellungen</b><div id="einl"></div><button class="kn" id="einzu">Fertig</button></div></div>
 <div id="pausebox" hidden><div><b>Pause</b><button class="kn" id="weiter">Weiter<span class="tk">P</span></button></div></div>
 </div>
