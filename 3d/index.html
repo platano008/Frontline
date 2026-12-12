@@ -1445,12 +1445,13 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){zielW=null;sel.clear();selUI
 addEventListener('resize',resize);
 
 /* ---------- Musik je Nation ---------- */
-const MUSIK={usa:'musik/usa.mp3'},MUSIKVOL=.45;let MSP=null,MSRC=null,MGESTE=false;
-function musikSoll(){if(!EIN.musik||document.hidden)return null;const n=laeuft?(TEAM[0].nat||NATION):NATION;return MUSIK[n]||null}
+const MUSIK={usa:['musik/usa.mp3','musik/usa2.mp3']},MUSIKVOL=.45;let MSP=null,MSRC=null,MGESTE=false;const MNR={};
+function musikSoll(){if(!EIN.musik||document.hidden)return null;const n=laeuft?(TEAM[0].nat||NATION):NATION;return MUSIK[n]?n:null}
+function musikNeu(n){const L=MUSIK[n];if(MNR[n]==null)MNR[n]=Math.floor(Math.random()*L.length);const a=new Audio(L[MNR[n]%L.length]);a.loop=L.length===1;a.onended=()=>{if(MSP!==a)return;MNR[n]=(MNR[n]+1)%L.length;a.src=L[MNR[n]];a.play().catch(()=>{})};return a}
 function musikPruefen(){if(!MGESTE)return;const soll=musikSoll();
  if(soll&&soll===MSRC&&MSP){if(MSP.paused)MSP.play().catch(()=>{});musikFade(PAUSE?.18:MUSIKVOL);return}
  if(MSP&&MSRC!==soll){const alt=MSP;MSP=null;MSRC=null;musikFade(0,alt,()=>alt.pause())}
- if(soll&&!MSP){MSP=new Audio(soll);MSP.loop=true;MSP.volume=0;MSRC=soll;MSP.play().catch(()=>{});musikFade(MUSIKVOL)}}
+ if(soll&&!MSP){MSP=musikNeu(soll);MSP.volume=0;MSRC=soll;MSP.play().catch(()=>{});musikFade(MUSIKVOL)}}
 function musikFade(z,a=MSP,fertig){if(!a)return;clearInterval(a._f);a._f=setInterval(()=>{const v=a.volume+(z-a.volume)*.15;a.volume=Math.max(0,Math.min(1,Math.abs(z-v)<.01?z:v));if(a.volume===z){clearInterval(a._f);fertig&&fertig()}},50)}
 addEventListener('pointerdown',()=>{if(!MGESTE){MGESTE=true;setTimeout(musikPruefen,0)}},{capture:true});addEventListener('keydown',()=>{if(!MGESTE){MGESTE=true;musikPruefen()}});
 document.addEventListener('visibilitychange',musikPruefen);
