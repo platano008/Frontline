@@ -1445,7 +1445,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){zielW=null;sel.clear();selUI
 addEventListener('resize',resize);
 
 /* ---------- Musik je Nation ---------- */
-const MUSIK={usa:['musik/usa.mp3','musik/usa2.mp3']},MUSIKVOL=.45;let MSP=null,MSRC=null,MGESTE=false;const MNR={};
+const MUSIK={usa:['musik/usa.mp3','musik/usa2.mp3'],ru:['musik/ru.mp3','musik/ru2.mp3']},MUSIKVOL=.45;let MSP=null,MSRC=null,MGESTE=false;const MNR={};
 function musikSoll(){if(!EIN.musik||document.hidden)return null;const n=laeuft?(TEAM[0].nat||NATION):NATION;return MUSIK[n]?n:null}
 function musikNeu(n){const L=MUSIK[n];if(MNR[n]==null)MNR[n]=Math.floor(Math.random()*L.length);const a=new Audio(L[MNR[n]%L.length]);a.loop=L.length===1;a.onended=()=>{if(MSP!==a)return;MNR[n]=(MNR[n]+1)%L.length;a.src=L[MNR[n]];a.play().catch(()=>{})};return a}
 function musikPruefen(){if(!MGESTE)return;const soll=musikSoll();
