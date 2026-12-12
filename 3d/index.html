@@ -899,7 +899,7 @@ function soldat3(t,k){const tc=HX(TEAM[t].m||TEAM[t].c).getHex(),td=HX(TEAM[t].m
 /* Kettenfahrzeuge */
 function laufwerk(T,L,B,col){for(const s of[-1,1]){T.push([Bx(L+1.5,3.4,2.8),0x2c2c28,0,2,s*(B/2-1.4)]);for(let i=0;i<6;i++)T.push([Cy(1.45,1.45,.7,10),0x55574e,-L/2+2.5+i*(L-4)/5,1.8,s*(B/2-.05),PI2,0,0]);T.push([Cy(1.6,1.6,.8,10),0x3a3a34,L/2+.2,2.6,s*(B/2-.1),PI2,0,0],[Cy(1.4,1.4,.8,10),0x3a3a34,-L/2-.2,2.6,s*(B/2-.1),PI2,0,0]);
   T.push([Bx(L-2,1.6,.5),dk(col,.8),0,4.2,s*(B/2+.15)]);for(let i=0;i<8;i++)T.push([Bx(.35,.25,2.9),0x1d1d1a,-L/2+.8+i*(L-1.6)/7,.25,s*(B/2-1.4)])}}
-function panzer3(t,k){const tc=HX(TEAM[t].m||TEAM[t].c).getHex(),td=HX(TEAM[t].md||TEAM[t].d).getHex(),ic=HX(TEAM[t].c).getHex(),g=new T3.Group(),ud=g.userData;
+function panzer3alt(t,k){const tc=HX(TEAM[t].m||TEAM[t].c).getHex(),td=HX(TEAM[t].md||TEAM[t].d).getHex(),ic=HX(TEAM[t].c).getHex(),g=new T3.Group(),ud=g.userData;
  if(k==='t'||k==='sp'||k==='ar'){const L=k==='sp'?20:k==='ar'?25:24,B=k==='sp'?11:12.5,Hh=k==='sp'?5.4:4;
   g.add(stk(geo('h'+t+k,()=>{const T=[];laufwerk(T,L,B,tc);T.push([Bx(L,Hh,B-2.6),tc,0,3.3+Hh/2,0],[Bx(L*.25,2.2,B-1),dk(tc,.92),L/2-L*.12,4.2+Hh*.5,0,0,0,-.45],[Bx(L*.9,.6,B+.4),dk(tc,.85),0,3.5+Hh,0],
    [Bx(3,1.6,B-3.5),dk(tc,.75),-L/2+.6,4.6+Hh*.5,0],[Cy(.5,.5,1.2,6),DUNK,-L/2-.2,4+Hh*.4,B*.25,0,0,PI2],[Bx(4,1.4,2.2),OLIV,-L/2+3,4.4+Hh,-B/2+1.8],[Bx(1,.6,.6),0xfff3c8,L/2-.2,4.8,B/2-1.6],[Bx(1,.6,.6),0xfff3c8,L/2-.2,4.8,-B/2+1.6]);
@@ -922,6 +922,144 @@ function panzer3(t,k){const tc=HX(TEAM[t].m||TEAM[t].c).getHex(),td=HX(TEAM[t].m
   else{T.push([Cy(4.6,4.6,13.6,10,1,true,0,Math.PI),tc,-3.4,4,0,PI2,0,PI2],[Bx(.3,4.4,9),dk(tc,.85),-10.2,6,0]);for(let i=0;i<4;i++)T.push([Cy(4.7,4.7,.3,10,1,true,0,Math.PI),dk(tc,.8),-9+i*3.8,4,0,PI2,0,PI2])}
   return bau(T)})))}
  return g}
+/* ---------- Detaillierte Fahrzeuge (nah): Abrams, T-14 Armata, Bradley, BMP-3 ---------- */
+const LOD_D=780;
+function EXs(pts,d,b=0){const s=new T3.Shape();s.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++)s.lineTo(pts[i][0],pts[i][1]);s.closePath();const g=new T3.ExtrudeGeometry(s,{depth:d,bevelEnabled:b>0,bevelSize:b,bevelThickness:b,bevelSegments:1,curveSegments:4});g.translate(0,0,-d/2);return g}
+/* Seitenprofil (x vorne, y hoch), Breite d quer */
+const SEITE=(pts,d,b=0)=>EXs(pts,d,b);
+/* Draufsicht (x vorne, z seitlich), Höhe h nach oben, Unterkante y=0 */
+function DRAUF(pts,h,b=0){const g=EXs(pts.map(([x,z])=>[x,-z]),h,b);g.rotateX(-PI2);g.translate(0,h/2+b,0);return g}
+const RAD=0x5a5c52,REIF=0x1e1e1b,KET=0x2b2a25,KETD=0x171714,MET=0x4b4d47,SCHW=0x1b1b19,GLD=0x2f4148,ROT=0xb8402e,GELB=0xfff0c0;
+function fahrwerk(T,o){const{B,tw,n,r,x0,x1,sp,id,col}=o,ins=o.ins??.4,yw=r+.5,Rs=o.Rs??1.2,Ri=o.Ri??1.1,ys=o.ys??(yw+r+.2-Rs*.35),R2=Math.max(Rs,Ri);
+ const ytop=ys+R2+.25;
+ for(const s of[-1,1]){const zc=s*(B/2-tw/2-ins);
+  for(let i=0;i<n;i++){const x=x0+i*(x1-x0)/(n-1);
+   for(const dz of[-.25,.25])T.push([Cy(r,r,tw*.36,12),REIF,x,yw,zc+dz*tw,PI2,0,0],[Cy(r*.78,r*.78,tw*.38,12),RAD,x,yw,zc+dz*tw,PI2,0,0]);
+   T.push([Cy(r*.36,r*.36,tw*.98,8),dk(RAD,.75),x,yw,zc,PI2,0,0],[Cy(r*.15,r*.15,tw*1.04,6),SCHW,x,yw,zc,PI2,0,0]);
+   if(!o.sk)T.push([Bx(1.6,.5,.5),MET,x-.6,yw+.3,zc-s*tw*.45,0,0,.5])}
+  /* Antriebsrad mit Zähnen und Leitrad */
+  for(const[x,R,zahn]of[[sp,Rs,1],[id,Ri,0]]){T.push([Cy(R+.5,R+.5,tw,14),KET,x,ys,zc,PI2,0,0],[Cy(R,R,tw*1.06,12),dk(RAD,.85),x,ys,zc,PI2,0,0],[Cy(R*.45,R*.45,tw*1.12,8),MET,x,ys,zc,PI2,0,0]);
+   if(zahn)for(let j=0;j<10;j++){const a=j*TAU/10;T.push([Bx(.5,.5,tw*1.08),0x3c3c36,x+Math.cos(a)*(R+.1),ys+Math.sin(a)*(R+.1),zc,0,0,a])}
+   else for(let j=0;j<5;j++){const a=j*TAU/5;T.push([Bx(R*1.2,.35,tw*1.1),dk(RAD,.7),x+Math.cos(a)*R*.5,ys+Math.sin(a)*R*.5,zc,0,0,a])}}
+  /* Kette */
+  const xa=Math.min(x0,x1),xb=Math.max(x0,x1),xr=Math.min(sp,id),xf=Math.max(sp,id),Rr=xr===sp?Rs:Ri,Rf=xf===sp?Rs:Ri;
+  const seg=(ax,ay,bx,by)=>{const dx=bx-ax,dy=by-ay,l=Math.hypot(dx,dy);T.push([Bx(l+.2,.5,tw),KET,(ax+bx)/2,(ay+by)/2,zc,0,0,Math.atan2(dy,dx)]);const nn=Math.floor(l/1.05);for(let k=0;k<nn;k++){const f=(k+.5)/nn;T.push([Bx(.32,.62,tw*1.03),KETD,ax+dx*f,ay+dy*f,zc,0,0,Math.atan2(dy,dx)])}};
+  seg(xa-r*.2,.25,xb+r*.2,.25);seg(xr+.1,ytop,xf-.1,ytop);
+  seg(xb+r*.2,.25,xf+(Rf+.25)*.5,ys-(Rf+.25)*.86);seg(xr-(Rr+.25)*.5,ys-(Rr+.25)*.86,xa-r*.2,.25);
+  /* Stützrollen */
+  if(!o.sk)for(let i=0;i<3;i++){const x=xa+1.5+i*(xb-xa-3)/2;T.push([Cy(.45,.45,tw*.5,8),RAD,x,ytop-.75,zc,PI2,0,0])}
+  /* Schürzen */
+  if(o.sk){const k=o.sk,z=s*(B/2-.2),y1=k.y1??ytop+.4,y0=k.y0??yw-.1,nseg=k.n||6,L=k.x1-k.x0,w=L/nseg;
+   for(let i=0;i<nseg;i++){const x=k.x0+(i+.5)*w,th=i>=nseg-(k.dick||0)?.62:.36;T.push([Bx(w-.12,y1-y0,th),col,x,(y0+y1)/2,z+s*(th-.36)/2]);T.push([Bx(w-.5,.12,th+.04),dk(col,.8),x,y1-.4,z+s*(th-.36)/2])}
+   T.push([Bx(L,.35,.2),SCHW,(k.x0+k.x1)/2,y0-.15,z]);
+   if(k.vorn)T.push([Bx(2.4,y1-y0-.4,.36),col,k.x1+1,(y0+y1)/2+.4,z,0,0,-.55])}}
+ return ytop}
+function lampe(T,x,y,z){T.push([Bx(.9,.9,1.2),SCHW,x,y,z],[Bx(.15,.55,.75),GELB,x+.48,y,z],[Bx(.12,1.1,.12),MET,x+.55,y,z-.7],[Bx(.12,1.1,.12),MET,x+.55,y,z+.7])}
+function luke(T,x,y,z,r,c){T.push([Cy(r+.15,r+.2,.3,14),dk(c,.8),x,y,z],[Cy(r,r,.3,14),dk(c,.92),x,y+.2,z],[Bx(r*1.4,.2,.25),MET,x,y+.42,z])}
+function rohre(T,x,y,z,n,s,col){for(let i=0;i<n;i++){const row=i%2,c=Math.floor(i/2);T.push([Cy(.24,.24,1,8),col,x-c*.55,y+row*.5,z,s*.75,0,-.6],[Cy(.14,.14,1.02,6),SCHW,x-c*.55+.05,y+row*.5+.02,z+s*.02,s*.75,0,-.6])}}
+function lauf2(T,o){const{BL,r,col}=o;T.push([Cy(r*1.9,r*1.9,1.2,12),dk(col,.8),.4,0,0,0,0,PI2],[Cy(r,r,BL,12),col,BL/2,0,0,0,0,PI2]);
+ for(let x=2.2;x<BL-1.5;x+=2.4)T.push([Cy(r*1.12,r*1.12,.22,12),dk(col,.75),x,0,0,0,0,PI2]);
+ if(o.ev)T.push([Cy(r*1.5,r*1.5,2.6,12),dk(col,.9),BL*o.ev,0,0,0,0,PI2],[Cy(r*1.42,r*1.42,2.9,12),dk(col,.7),BL*o.ev,0,0,0,0,PI2]);
+ T.push([Cy(r*1.02,r*1.12,.8,12),dk(col,.85),BL-.3,0,0,0,0,PI2],[Cy(r*.6,r*.6,.85,8),SCHW,BL-.25,0,0,0,0,PI2]);if(o.mrs)T.push([Bx(.7,.4,.45),MET,BL-.8,r+.25,0])}
+/* ---------- M1A2 Abrams ---------- */
+function abrams(t){const c=HX(TEAM[t].m).getHex(),d=dk(c,.86),ic=HX(TEAM[t].c).getHex(),B=12;
+ const H=[];const yt=fahrwerk(H,{B,tw:2.5,n:7,r:1.25,x0:-8.4,x1:8.6,sp:-11.1,id:10.9,Rs:1.2,Ri:1.1,col:c,sk:{x0:-11.8,x1:10.4,n:7,dick:4,vorn:1}});
+ H.push([SEITE([[-11.6,1.3],[9.8,1.3],[12.3,3.7],[12.5,4.15],[6.2,5.1],[-12.2,5.1],[-12.4,4.7],[-12.4,2.4]],6.4,.1),c,0,0,0],
+  [SEITE([[-12.4,3.9],[11.9,3.9],[12.5,4.15],[6.2,5.1],[-12.2,5.1],[-12.4,4.7]],B-1,.08),c,0,0,0]);
+ luke(H,8.4,5.05,0,.9,c);for(const z of[-.9,0,.9])H.push([Bx(.35,.35,.7),GLD,9.5,5.3,z,0,0,-.3]);
+ for(const s of[-1,1]){lampe(H,11.3,4.75,s*4.6);H.push([Bx(.7,.5,.5),MET,12.45,3.1,s*2.3],[Bx(2,.8,1.5),d,9.6,5.45,s*4.4],[Cy(.12,.12,13,5),SCHW,-3,5.18,s*5.2,0,0,PI2],[Bx(.3,.5,.5),ROT,-12.55,4.6,s*4.7]);}
+ for(let i=0;i<11;i++)H.push([Bx(.28,.12,7.6),SCHW,-11.6+i*.72,5.17,0]);H.push([Bx(8,.06,.15),dk(c,.7),-8,5.15,3.9],[Bx(8,.06,.15),dk(c,.7),-8,5.15,-3.9]);
+ H.push([Bx(.2,1.6,6),SCHW,-12.5,3.6,0]);for(let i=0;i<5;i++)H.push([Bx(.24,.1,6),MET,-12.55,2.95+i*.32,0]);
+ H.push([Bx(3,.9,1.6),OLIV,-10.4,5.6,-3.6],[Bx(1.4,.9,.9),0x4f5a36,-10.6,5.6,3.6]);
+ /* Turm */
+ const U=[],tb=.25,th=2.4,bv=.2,RY=tb+th+2*bv;
+ U.push([Cy(4.4,4.4,.35,16),SCHW,0,.15,0],[DRAUF([[6.4,1.4],[4.0,5.6],[-6.2,5.6],[-8.4,4.6],[-8.4,-4.6],[-6.2,-5.6],[4.0,-5.6],[6.4,-1.4]],th,bv),c,0,tb,0]);
+ U.push([Bx(1.4,2.1,2.8),d,6.5,1.45,0],[Bx(.6,1.5,.9),SCHW,7.2,1.45,0]);
+ /* Hauptvisier Richtschütze rechts, CITV links */
+ U.push([Bx(2.4,1.25,1.9),d,3.3,RY+.6,2.8],[Bx(.12,.7,1.3),GLD,4.52,RY+.65,2.8],[Bx(.6,1.3,.12),MET,4.3,RY+.62,1.82],[Bx(.6,1.3,.12),MET,4.3,RY+.62,3.78]);
+ U.push([Cy(.55,.65,.8,10),d,2.5,RY+.4,-2.9],[Bx(1.1,.95,1.05),dk(c,.8),2.6,RY+1.25,-2.9],[Bx(.12,.55,.75),GLD,3.17,RY+1.25,-2.9]);
+ /* Kommandant mit CROWS */
+ luke(U,-1.6,RY,2.6,1.35,c);U.push([Bx(1.6,.5,1.4),SCHW,-1.6,RY+.7,2.6],[Bx(1.9,1.05,1.1),d,-1.4,RY+1.4,2.95],[Bx(.95,.85,.75),dk(c,.75),-1.1,RY+1.45,2.0],[Bx(.12,.5,.5),GLD,-.6,RY+1.5,2.0],[Bx(1.7,.5,.42),SCHW,-.2,RY+1.5,2.95],[Cy(.14,.14,4,6),SCHW,1.9,RY+1.55,2.95,0,0,PI2],[Bx(1,.65,.55),OLIV,-1.7,RY+1.2,3.75]);
+ /* Ladeschütze mit MG und Schild */
+ luke(U,-1.6,RY,-2.6,1.15,c);U.push([Bx(.15,1.25,1.8),d,-.1,RY+.75,-2.6],[Bx(1,1.1,.12),d,-.6,RY+.7,-1.75],[Bx(1,1.1,.12),d,-.6,RY+.7,-3.45],[Bx(1.3,.35,.3),SCHW,.3,RY+.9,-2.6],[Cy(.1,.1,2.4,6),SCHW,1.9,RY+.92,-2.6,0,0,PI2],[Cy(.08,.08,1,5),SCHW,-.8,RY+.45,-2.6]);
+ /* Nebelwerfer, Seitenkästen, Abblasplatten, Antennen, Windsensor */
+ rohre(U,3.6,1.3,5.7,6,1,MET);rohre(U,3.6,1.3,-5.7,6,-1,MET);
+ for(const s of[-1,1])U.push([Bx(5.4,1.5,.9),d,-2.6,1.35,s*6.05],[Bx(5.6,.12,1),dk(c,.7),-2.6,2.15,s*6.05],[Cy(.3,.35,.5,6),SCHW,-7.6,RY+.25,s*3.8],[Cy(.06,.06,8,4),SCHW,-7.6,RY+4.4,s*3.8],[Bx(3.2,.08,2.4),dk(c,.82),-5.2,RY+.04,s*2.1]);
+ U.push([Cy(.08,.08,1.6,4),SCHW,-6.8,RY+.8,0],[Bx(.18,.18,.9),SCHW,-6.8,RY+1.6,0]);
+ /* Korb hinten */
+ const bx0=-8.4,bx1=-11.2;U.push([Bx(bx0-bx1,.15,10.2),MET,(bx0+bx1)/2,.95,0]);for(const z of[-5,-2.5,0,2.5,5])U.push([Bx(.16,1.9,.16),MET,bx1,1.85,z]);for(const x of[bx1+.1,(bx0+bx1)/2])for(const s of[-1,1])U.push([Bx(.16,1.9,.16),MET,x,1.85,s*5]);
+ for(const y of[1.9,2.8])U.push([Bx(.14,.14,10.2),MET,bx1,y,0],[Bx(bx0-bx1,.14,.14),MET,(bx0+bx1)/2,y,5],[Bx(bx0-bx1,.14,.14),MET,(bx0+bx1)/2,y,-5]);
+ U.push([Bx(2.2,1.2,2.8),OLIV,-9.8,1.6,-3.2],[Bx(2,1.4,2.4),0x7a6a48,-9.7,1.7,-.4],[Bx(1.2,1.5,.7),0x3d4a2c,-10.1,1.75,1.6],[Bx(1.2,1.5,.7),0x3d4a2c,-10.1,1.75,2.4],[Bx(2.2,1,2.2),0x5b5040,-9.8,1.5,3.8]);
+ U.push([Bx(3.2,.12,3.2),ic,-4.4,RY+.06,0]);
+ const Lf=[];lauf2(Lf,{BL:16.2,r:.5,col:d,ev:.55,mrs:1});
+ return{h:bau(H),t:bau(U),l:bau(Lf),tu:[-.8,5.1,0],lx:[6.8,1.45,0],BL:16.2}}
+/* ---------- T-14 Armata ---------- */
+function t14(t){const c=HX(TEAM[t].m).getHex(),d=dk(c,.86),ic=HX(TEAM[t].c).getHex(),B=12;
+ const H=[];fahrwerk(H,{B,tw:2.4,n:7,r:1.3,x0:-9.2,x1:9.6,sp:-12.3,id:12.0,Rs:1.2,Ri:1.15,col:c,sk:{x0:-13.2,x1:11.2,n:8,dick:3,vorn:1}});
+ H.push([SEITE([[-12.8,1.3],[10.6,1.3],[13.5,3.6],[13.9,4.2],[11.0,5.0],[-13.6,5.0],[-13.9,4.6],[-13.9,2.5]],6.4,.1),c,0,0,0],
+  [SEITE([[-13.9,3.9],[13.3,3.9],[13.9,4.2],[11.0,5.0],[-13.6,5.0],[-13.9,4.6]],B-1,.08),c,0,0,0],
+  [SEITE([[5.6,5.0],[11.4,5.0],[10.2,6.0],[5.6,6.0]],7.4,.08),d,0,0,0]);
+ for(const z of[-2.4,0,2.4]){H.push([Bx(2.2,.3,1.8),dk(c,.92),7.4,6.15,z],[Bx(.3,.35,.9),GLD,8.7,6.2,z],[Bx(.35,.3,.35),GLD,7.4,6.4,z+.6])}
+ for(const s of[-1,1]){lampe(H,12.6,4.6,s*4.4);H.push([Bx(.8,.5,.5),MET,13.9,3.2,s*2.4],[Bx(.3,.5,.5),ROT,-14,4.5,s*4.9],[Bx(2.6,.9,1.4),d,-11,5.4,s*4.2])}
+ for(let i=0;i<12;i++)H.push([Bx(.26,.12,7),SCHW,-12.8+i*.66,5.07,0]);
+ H.push([Bx(2.6,1,.25),SCHW,-8.8,4.5,-5.95],[Bx(2.2,.15,.3),MET,-8.8,5.05,-5.95]);
+ /* Gitterschutz hinten */
+ for(let i=0;i<14;i++)H.push([Bx(.12,2.6,.12),MET,-14.6,3.6,-5.2+i*.8]);for(const y of[2.3,4.9])H.push([Bx(.18,.18,11),MET,-14.6,y,0]);for(const s of[-1,1])H.push([Bx(.8,.14,.14),MET,-14.2,4.9,s*5.4],[Bx(.8,.14,.14),MET,-14.2,2.3,s*5.4]);
+ /* Turm: unbemannt, kantig */
+ const U=[],tb=.3,th=2.0,bv=.25,RY=tb+th+2*bv;
+ const aussen=[[7.4,.9],[6.6,3.6],[3.4,4.9],[-5.4,4.9],[-6.8,4.0],[-6.8,-4.0],[-5.4,-4.9],[3.4,-4.9],[6.6,-3.6],[7.4,-.9]];
+ U.push([Cy(4.2,4.2,.4,16),SCHW,0,.2,0],[DRAUF(aussen,th,bv),c,0,tb,0],[DRAUF(aussen.map(([x,z])=>[x*.82-.6,z*.8]),.55,.1),d,0,RY-.05,0]);
+ U.push([Bx(.8,1.3,1.5),SCHW,7.3,1.4,0]);
+ for(const s of[-1,1]){U.push([Bx(.12,.6,.8),GLD,6.85,1.95,s*2.4,0,s*.42,0],[Bx(.12,.9,.95),SCHW,4.9,1.4,s*4.55,0,s*.85,0],[Bx(.12,.9,.95),SCHW,-6.6,1.4,s*3.2,0,s*1.2,0]);
+  for(let i=0;i<5;i++)U.push([Cy(.32,.32,1.2,8),dk(c,.75),2.2-i*1.05,.65,s*5.15,s*1.1,0,0],[Cy(.2,.2,1.22,6),SCHW,2.2-i*1.05,.67,s*5.2,s*1.1,0,0]);
+  rohre(U,-3.2,RY+.15,s*3.6,6,s,MET);U.push([Cy(.3,.35,.4,6),SCHW,-5.6,RY+.85,s*3.4],[Cy(.06,.06,7.5,4),SCHW,-5.6,RY+4.6,s*3.4])}
+ U.push([Cy(.5,.6,1.2,10),d,.8,RY+1.1,-2.2],[Bx(1.4,1.1,1.25),dk(c,.75),.9,RY+2.2,-2.2],[Bx(.12,.6,.85),GLD,1.62,RY+2.2,-2.2]);
+ U.push([Bx(1.7,1.0,1.5),dk(c,.8),3.0,RY+1.0,2.4],[Bx(.12,.6,1.1),GLD,3.86,RY+1.0,2.4]);
+ U.push([Cy(.9,1,.4,10),SCHW,-3.4,RY+.7,1.6],[Bx(1.7,.95,1.05),d,-3.2,RY+1.35,1.6],[Bx(.12,.45,.5),GLD,-2.33,RY+1.4,1.25],[Cy(.12,.12,2.6,6),SCHW,-1.2,RY+1.45,1.95,0,0,PI2]);
+ U.push([Bx(2.2,1.7,8.8),d,-7.9,1.25,0]);for(let i=0;i<4;i++)U.push([Bx(2.25,.1,8.85),dk(c,.7),-7.9,.6+i*.45,0]);
+ U.push([Bx(3.2,.12,3.2),ic,-3.2,RY+.5,-1.2]);
+ const Lf=[];lauf2(Lf,{BL:18,r:.5,col:dk(c,.82),mrs:1});
+ return{h:bau(H),t:bau(U),l:bau(Lf),tu:[-1.6,5.0,0],lx:[7.4,1.4,0],BL:18}}
+/* ---------- M2A3 Bradley ---------- */
+function bradley(t){const c=HX(TEAM[t].m).getHex(),d=dk(c,.86),ic=HX(TEAM[t].c).getHex(),B=11;
+ const H=[];fahrwerk(H,{B,tw:2.2,n:6,r:1.1,x0:-6.8,x1:6.8,sp:9.2,id:-9.1,Rs:1.15,Ri:1.05,col:c,sk:{x0:-9.8,x1:8.6,n:6}});
+ H.push([SEITE([[-9.6,1.2],[8.0,1.2],[10.4,3.8],[10.6,4.4],[7.4,6.6],[-10.2,6.6],[-10.4,6.3],[-10.4,2.2]],6.2,.1),c,0,0,0],
+  [SEITE([[-10.4,3.5],[10.3,3.5],[10.6,4.4],[7.4,6.6],[-10.2,6.6],[-10.4,6.3]],B-1,.08),c,0,0,0]);
+ for(const s of[-1,1]){for(let i=0;i<8;i++)for(let j=0;j<2;j++)H.push([Bx(2.1,1.25,.3),j?d:dk(c,.93),-8.9+i*2.25,4.25+j*1.4,s*(B/2-.35)]);lampe(H,9.8,4.9,s*4.2);H.push([Bx(.3,.5,.5),ROT,-10.55,5.6,s*4.4],[Bx(.7,.5,.5),MET,10.5,3.4,s*2])}
+ luke(H,7.2,6.55,-2.6,.75,c);for(const z of[-3.3,-2.6,-1.9])H.push([Bx(.35,.3,.5),GLD,8.0,6.75,z,0,0,-.3]);
+ H.push([Bx(2,.8,.4),SCHW,8,5.4,B/2-.1],[Bx(.25,4.6,5.8),d,-10.45,3.9,0],[Bx(.3,.12,5.8),dk(c,.7),-10.5,2.2,0],[Bx(.3,.12,5.8),dk(c,.7),-10.5,6.1,0]);
+ for(let i=0;i<6;i++)H.push([Bx(.24,.1,3.4),SCHW,-9+i*.6,6.66,2.8]);
+ for(const s of[-1,1])H.push([Cy(.3,.35,.4,6),SCHW,-9.4,6.85,s*4],[Cy(.06,.06,7,4),SCHW,-9.4,10.4,s*4]);
+ const U=[],tb=.2,th=1.8,bv=.15,RY=tb+th+2*bv;
+ U.push([Cy(3.2,3.2,.3,14),SCHW,0,.1,0],[DRAUF([[3.6,1.6],[3.1,3.1],[-3.4,3.1],[-4.1,2.4],[-4.1,-2.4],[-3.4,-3.1],[3.1,-3.1],[3.6,-1.6]],th,bv),c,0,tb,0],[SEITE([[2.8,0],[4.2,0],[3.6,1.6],[2.8,1.6]],5.2,.05),d,0,tb+.6,0]);
+ U.push([Bx(1.4,1.2,1.4),d,3.9,1.3,-.6],[Bx(4.4,1.7,1.5),d,-.6,1.6,-4.0],[Cy(.55,.55,.2,10),SCHW,1.65,1.95,-3.7,0,0,PI2],[Cy(.55,.55,.2,10),SCHW,1.65,1.2,-3.7,0,0,PI2],[Bx(1.2,.5,.4),MET,-.6,.9,-3.3]);
+ U.push([Bx(1.1,.85,1.0),dk(c,.8),2.2,RY+.45,1.6],[Bx(.12,.5,.7),GLD,2.78,RY+.45,1.6],[Cy(.35,.4,.7,8),d,-1.6,RY+.35,1.8],[Bx(.95,.8,.9),dk(c,.78),-1.6,RY+1.05,1.8],[Bx(.12,.45,.6),GLD,-1.1,RY+1.05,1.8]);
+ luke(U,-1.8,RY,-.6,1,c);rohre(U,2.6,1.2,3.4,4,1,MET);rohre(U,2.6,1.2,-3.4,4,-1,MET);
+ U.push([Bx(2.6,.12,2.6),ic,-.6,RY+.06,.6]);
+ const Lf=[[Cy(.42,.42,1.2,10),SCHW,.5,0,0,0,0,PI2],[Cy(.28,.28,4,8),SCHW,2.6,0,0,0,0,PI2],[Cy(.2,.2,8.4,8),SCHW,4.6,0,0,0,0,PI2],[Cy(.32,.32,.9,8),SCHW,8.6,0,0,0,0,PI2]];
+ return{h:bau(H),t:bau(U),l:bau(Lf),tu:[1.0,6.6,.6],lx:[4.5,1.3,-.6],BL:8.8}}
+/* ---------- BMP-3 ---------- */
+function bmp3(t){const c=HX(TEAM[t].m).getHex(),d=dk(c,.86),ic=HX(TEAM[t].c).getHex(),B=10.6;
+ const H=[];fahrwerk(H,{B,tw:2.2,n:6,r:1.2,x0:-7.4,x1:6.4,sp:-9.7,id:8.9,Rs:1.15,Ri:1.05,col:c});
+ H.push([SEITE([[-9.4,1.2],[7.6,1.2],[10.2,3.4],[10.8,3.8],[6.0,5.6],[-10.4,5.6],[-10.6,5.2],[-10.6,2.0]],5.8,.1),c,0,0,0],
+  [SEITE([[-10.6,3.35],[10.2,3.35],[10.8,3.8],[6.0,5.6],[-10.4,5.6],[-10.6,5.2]],B-.6,.08),c,0,0,0]);
+ H.push([Bx(3.4,.25,8.8),d,8.5,4.85,0,0,0,-.36]);for(let i=0;i<4;i++)H.push([Bx(3.3,.35,.15),dk(c,.75),8.5,4.95,-3.3+i*2.2,0,0,-.36]);
+ for(const s of[-1,1]){H.push([Cy(.13,.13,1.4,6),SCHW,11.2,3.6,s*3.6,0,0,PI2],[Cy(.35,.35,.4,8),SCHW,10.6,3.6,s*3.6,0,0,PI2],[Bx(.3,.5,.5),ROT,-10.7,5,s*4.2],[Cy(.9,.9,.2,12),dk(c,.8),-10.65,2.9,s*2.6,0,0,PI2],[Bx(16,.6,.2),SCHW,-1.5,3.0,s*(B/2-.15)]);lampe(H,9.6,4.2,s*3.6)}
+ luke(H,6.6,5.5,0,.8,c);for(const z of[-.7,0,.7])H.push([Bx(.35,.3,.5),GLD,7.4,5.65,z,0,0,-.3]);
+ for(let i=0;i<8;i++)H.push([Bx(.24,.1,6.4),SCHW,-9.8+i*.6,5.66,0]);H.push([Bx(1.6,.9,.4),SCHW,-6,4.8,B/2-.1]);
+ const U=[],tb=.2,th=1.4,bv=.2,RY=tb+th+2*bv;
+ U.push([Cy(3.4,3.4,.3,14),SCHW,0,.1,0],[DRAUF([[3.2,1.7],[2.5,3.3],[-2.8,3.5],[-3.7,2.7],[-3.7,-2.7],[-2.8,-3.5],[2.5,-3.3],[3.2,-1.7]],th,bv),c,0,tb,0],[Bx(1.4,1.3,2.6),d,3.3,1.1,.3]);
+ U.push([Bx(1.1,.85,.95),dk(c,.8),1.2,RY+.45,-2.0],[Bx(.12,.5,.7),GLD,1.78,RY+.45,-2.0],[Bx(1,.8,.9),dk(c,.78),.3,RY+.5,2.0],[Bx(.12,.45,.6),GLD,.82,RY+.5,2.0],[Cy(.3,.35,.4,6),SCHW,-2.8,RY+.2,-1.8],[Cy(.06,.06,7,4),SCHW,-2.8,RY+3.7,-1.8]);
+ luke(U,-1.2,RY,-1.6,.8,c);luke(U,-1.2,RY,1.6,.8,c);rohre(U,2.0,.9,3.4,3,1,MET);rohre(U,2.0,.9,-3.4,3,-1,MET);
+ U.push([Bx(2.4,.12,2.4),ic,-1.2,RY+.06,0]);
+ const Lf=[[Cy(.62,.62,1.4,10),dk(c,.8),.5,0,0,0,0,PI2],[Cy(.44,.48,8,10),dk(c,.85),4.6,0,0,0,0,PI2],[Cy(.5,.5,.5,10),dk(c,.7),8.4,0,0,0,0,PI2],[Cy(.18,.18,9.6,6),SCHW,5.2,-.1,.95,0,0,PI2],[Cy(.25,.25,.6,6),SCHW,9.8,-.1,.95,0,0,PI2]];
+ return{h:bau(H),t:bau(U),l:bau(Lf),tu:[-.6,5.6,0],lx:[3.9,1.1,0],BL:8.8}}
+const FZM={usat:abrams,rut:t14,usasp:bradley,rusp:bmp3};
+function panzer3(t,k){const lo=panzer3alt(t,k),nat=TEAM[t].nat||(t?'ru':'usa'),M=FZM[nat+k];if(!M)return lo;
+ const d=geo('D'+t+k,()=>M(t)),hi=new T3.Group();hi.add(stk(d.h));const tu=new T3.Group();tu.position.set(...d.tu);tu.add(stk(d.t));
+ const lauf=new T3.Group();lauf.position.set(...d.lx);lauf.add(stk(d.l));const mf=new T3.Mesh(Ik(2.4),new T3.MeshBasicMaterial({color:0xffd36b}));mf.position.set(d.BL+2,0,0);mf.visible=false;lauf.add(mf);tu.add(lauf);hi.add(tu);
+ const g=new T3.LOD();g.addLevel(hi,0);g.addLevel(lo,LOD_D);const L=lo.userData;g.userData={tu,mf,lauf,lx:lauf.position.x,tu2:L.tu,mf2:L.mf,lauf2:L.lauf,lx2:L.lx};return g}
+
 /* Luftfahrzeuge */
 function luft3(t,k){const tc=HX(TEAM[t].m||TEAM[t].c).getHex(),td=HX(TEAM[t].md||TEAM[t].d).getHex(),ic=HX(TEAM[t].c).getHex(),g=new T3.Group(),ud=g.userData;
  if(k==='h'){g.add(stk(geo('hk'+t,()=>{const T=[[Sp(1,12,10),tc,0,0,0,0,0,0,8.5,4,4.2],[Sp(1,10,8),GLAS,5.4,1,0,0,0,0,3.4,2.6,3],[Cy(.9,1.6,14,8),tc,-11,1,0,0,0,PI2],[Bx(1,6,.6),td,-18,3.4,0,0,0,-.3],[Bx(3,.4,6),td,-15,1.2,0],[Bx(6,2.4,3.4),dk(tc,.85),-1.5,4,0],[Cy(.4,.4,2,6),DUNK,0,5.6,0],
@@ -1163,7 +1301,7 @@ function sync3(){const lebt=new Set();
  for(const u of units){const sicht=u.team===0||sieht(0,u),grab=u.in&&u.in.gr;const m=unitMesh(u),ud=m.userData;lebt.add(u);
   if(u.fz||(u.in&&!grab)||!sicht||(grab&&!(u.team===0||sichtbar(u.in.x,u.in.y)))){m.visible=false;continue}m.visible=true;const[px,py]=pos(u);
   if(luft(u)){m.position.set(u.x,u.alt*1.1+8,u.y);m.rotation.y=-u.ang;if(ud.ro)ud.ro.rotation.y+=.6;if(ud.hr)ud.hr.rotation.z+=.8;m.rotation.z=u.k==='j'?0:-.12;continue}
-  if(V(u)){m.position.set(px,0,py);m.rotation.y=-u.ang;if(ud.tu)ud.tu.rotation.y=-(u.tur-u.ang);if(ud.mf)ud.mf.visible=u.fl>0;if(ud.lauf)ud.lauf.position.x=ud.lx-(u.fl>0?u.fl*10:0);continue}
+  if(V(u)){m.position.set(px,0,py);m.rotation.y=-u.ang;if(ud.tu)ud.tu.rotation.y=-(u.tur-u.ang);if(ud.mf)ud.mf.visible=u.fl>0;if(ud.lauf)ud.lauf.position.x=ud.lx-(u.fl>0?u.fl*10:0);if(ud.tu2){ud.tu2.rotation.y=ud.tu.rotation.y;ud.mf2.visible=ud.mf.visible;ud.lauf2.position.x=ud.lx2-(u.fl>0?u.fl*10:0)}continue}
   const dx=px-(ud.px??px),dy=py-(ud.py??py);ud.px=px;ud.py=py;if(hyp(dx,dy)>.05)ud.ang=Math.atan2(dy,dx);else if(u.ziel&&u.ziel.x!=null)ud.ang=Math.atan2(u.ziel.y-py,u.ziel.x-px);else if(u.dir)ud.ang=lerpA(ud.ang,u.dir>0?0:Math.PI,.1);
   m.position.set(px,grab?-3.5:0,py);m.rotation.y=-ud.ang;const geht=u.st==='move'&&!grab;const sw=geht?Math.sin(u.ph||0)*.6:0;ud.beinL.rotation.z=sw;ud.beinR.rotation.z=-sw;m.scale.setScalar(1.65)}
  for(const[u,m]of U3)if(!lebt.has(u)){SZ.remove(m);U3.delete(u)}
@@ -1320,12 +1458,12 @@ natAnwenden();
 const MLISTE=[['t','Kampfpanzer','Schwer gepanzert, mit großer Kanone'],['sp','Schützenpanzer','Bringt Infanterie nach vorn, mit Maschinenkanone'],['ar','Artillerie','Trifft Ziele auf der ganzen Karte'],['h','Kampfhubschrauber','Schnell, mit Raketen gegen Fahrzeuge'],['l','Transport-LKW','Billig, fährt Soldaten an die Front'],['vs','Versorgungs-LKW','Füllt die Munition in der Nähe auf'],['s','Schützentrupp','Das Rückgrat jeder Armee']];
 let MSZ,MCAM,MMOD=null,MIDX=0,MT=0,MLAST=performance.now();
 function menuSzene(){MSZ=new T3.Scene();MSZ.background=new T3.Color(0x050607);MSZ.fog=new T3.Fog(0x050607,140,330);MCAM=new T3.PerspectiveCamera(30,1,1,1000);
- MSZ.add(new T3.HemisphereLight(0x9fb4c8,0x1a1610,.3));const sp=new T3.SpotLight(0xfff0d8,1.05,0,.42,.65);sp.position.set(-50,110,60);sp.castShadow=true;sp.shadow.mapSize.set(1024,1024);sp.shadow.bias=-.0005;MSZ.add(sp);MSZ.add(sp.target);const rim=new T3.DirectionalLight(0x6f9fd0,.55);rim.position.set(60,30,-70);MSZ.add(rim);
+ MSZ.add(new T3.HemisphereLight(0x9fb4c8,0x1a1610,.3));const sp=new T3.SpotLight(0xfff0d8,.85,0,.42,.65);sp.position.set(-50,110,60);sp.castShadow=true;sp.shadow.mapSize.set(1024,1024);sp.shadow.bias=-.0005;MSZ.add(sp);MSZ.add(sp.target);const rim=new T3.DirectionalLight(0x6f9fd0,.55);rim.position.set(60,30,-70);MSZ.add(rim);
  const b=new T3.Mesh(new T3.CircleGeometry(70,64),new T3.MeshLambertMaterial({color:0x161b1d}));b.rotation.x=-PI2;b.receiveShadow=true;MSZ.add(b);
  for(const[r,o]of[[40,.7],[41.2,.25]]){const ring=new T3.Mesh(new T3.RingGeometry(r,r+.6,96),new T3.MeshBasicMaterial({color:0xf0b43c,transparent:true,opacity:o}));ring.rotation.x=-PI2;ring.position.y=.05;MSZ.add(ring)}
  const gh=new T3.GridHelper(140,28,0x2a3234,0x1a2022);gh.position.y=.02;MSZ.add(gh);menuModell()}
 function trupp3(){const g=new T3.Group();[['s',0,0],['a',-9,7],['s',9,6],['ff',-6,-9],['sn',8,-8]].forEach(([k,x,z])=>{const s=soldat3(0,k);s.position.set(x,0,z);s.rotation.y=-.5+Math.random()*.4;s.scale.setScalar(1.5);g.add(s)});return g}
-function menuModell(){if(!MSZ)return;if(MMOD)MSZ.remove(MMOD);const[k,n,d]=MLISTE[MIDX];MMOD=k==='s'?trupp3():k==='h'?luft3(0,'h'):panzer3(0,k);MMOD.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});if(k==='h')MMOD.position.y=16;if(k!=='s')MMOD.scale.setScalar(k==='h'?1.4:k==='l'||k==='vs'?1.7:1.4);MSZ.add(MMOD);$('mmn').textContent=n;$('mmd').textContent=d;MT=0}
+function menuModell(){if(!MSZ)return;if(MMOD)MSZ.remove(MMOD);const[k,n,d]=MLISTE[MIDX];MMOD=k==='s'?trupp3():k==='h'?luft3(0,'h'):panzer3(0,k);MMOD.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});if(k==='h')MMOD.position.y=16;if(k!=='s')MMOD.scale.setScalar(k==='h'?1.4:k==='l'||k==='vs'?1.7:k==='t'||k==='sp'?2.05:1.4);MSZ.add(MMOD);$('mmn').textContent=n;$('mmd').textContent=d;MT=0}
 function menuRender(){const n=performance.now(),dt=Math.min(.05,(n-MLAST)/1000);MLAST=n;if(!MSZ)menuSzene();MT+=dt;if(MT>8){MIDX=(MIDX+1)%MLISTE.length;menuModell()}
  MMOD.rotation.y+=dt*.3;const ud=MMOD.userData;if(ud.ro)ud.ro.rotation.y+=dt*14;if(ud.hr)ud.hr.rotation.z+=dt*20;if(ud.tu)ud.tu.rotation.y=Math.sin(n/1600)*.5;
  const wide=VW/VH>1.2;MCAM.aspect=VW/VH;MCAM.fov=wide?30:44;MCAM.updateProjectionMatrix();MCAM.position.set(0,50,wide?140:150);MCAM.lookAt(0,wide?8:-2,0);R3.shadowMap.needsUpdate=true;R3.render(MSZ,MCAM)}
